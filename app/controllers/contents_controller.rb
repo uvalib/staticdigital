@@ -27,7 +27,7 @@ class ContentsController < ApplicationController
     @content = Content.new(content_params)
     respond_to do |format|
       if @content.save
-        format.html { render :file => "app/views/contents/_complete.html.erb"}
+        format.html { render "contents/_complete"}
         format.json { render :show, status: :created, location: @content }
       else
         format.html { render :new }
